@@ -1,0 +1,79 @@
+case_id: case_005_java_basic
+name: Java侧普通接口冒烟测试
+data_type: mock
+enabled: true
+priority: P1
+
+tags:
+  - smoke
+  - java_quantity
+  - java_eval
+  - java_review
+
+targets:
+  - java_quantity
+  - java_eval
+  - java_review
+
+steps:
+  - step_name: Java quantity-同步定性量纪
+    target: java_quantity
+    module: quantity
+    service: java
+    method: POST
+    path: /api/v1/quantity/process
+    request:
+      scenario: "张三收受管理服务对象礼金，可能影响公正执行公务。"
+      useTrainedModel: false
+    expected:
+      http_status: 200
+      wrapper: java
+      status: success
+      required_fields:
+        - data.personName
+        - data.behaviors
+        - data.penaltySuggestion
+      field_types:
+        data.personName: str
+        data.behaviors: list
+        data.penaltySuggestion: str
+      contains:
+        data.penaltySuggestion: "严重警告"
+
+  - step_name: Java eval-总体结果查询
+    target: java_eval
+    module: eval
+    service: java
+    method: GET
+    path: /api/v1/eval/result/1001
+    expected:
+      http_status: 200
+      wrapper: java
+      status: success
+      required_fields:
+        - data.caseId
+        - data.totalScore
+        - data.deductItems
+      field_types:
+        data.caseId: int
+        data.totalScore: int
+        data.deductItems: list
+
+  - step_name: Java review-查询第一部分结果
+    target: java_review
+    module: review
+    service: java
+    method: POST
+    path: /api/v1/review/people
+    request:
+      caseId: 1001
+    expected:
+      http_status: 200
+      wrapper: java
+      status: success
+      required_fields:
+        - data.people_info
+        - data.correct_extracted
+      field_types:
+        data.people_info: str
+        data.correct_extracted: str

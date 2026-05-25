@@ -1,0 +1,83 @@
+{
+  "run_id": "run_20260522_120836",
+  "environment": "test",
+  "mode": "mock",
+  "targets": [
+    "eval"
+  ],
+  "status": "success",
+  "started_at": "2026-05-22T12:08:36.506329",
+  "ended_at": "2026-05-22T12:08:36.579737",
+  "duration_ms": 73,
+  "total_cases": 1,
+  "passed_cases": 1,
+  "failed_cases": 0,
+  "cases": [
+    {
+      "case_id": "case_001",
+      "case_name": "质量评查普通接口冒烟测试",
+      "data_type": "mock",
+      "status": "success",
+      "total_steps": 2,
+      "passed_steps": 2,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "step_name": "人物信息抽取",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/person_info",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 47,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "request_summary": {
+            "case_id": 1001,
+            "person_form": "张三，男，1965年出生，曾任某单位主任，现已退休。"
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "姓名": "张三",
+              "退休状态": "已退休"
+            }
+          },
+          "error_message": null
+        },
+        {
+          "step_name": "案件类型判定",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/case_type",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 25,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "request_summary": {
+            "case_id": 1001,
+            "person_name": "张三",
+            "check_report": "审查调查报告全文",
+            "review_report": "审理报告全文",
+            "criminal_judgement": "",
+            "case_report": ""
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "case_id": 1001,
+              "case_type": "违纪违法案件",
+              "reason": "根据审查调查报告和审理报告判定为违纪违法案件"
+            }
+          },
+          "error_message": null
+        }
+      ]
+    }
+  ]
+}

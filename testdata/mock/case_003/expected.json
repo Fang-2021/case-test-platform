@@ -1,0 +1,8 @@
+
+{
+  "eval": {
+    "must_have_messages": [],
+    "required_failed_rules": [],
+    "max_score_delta": 3
+  }
+}

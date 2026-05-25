@@ -1,0 +1,255 @@
+{
+  "run_id": "run_20260522_153633",
+  "environment": "test",
+  "mode": "mock",
+  "targets": [
+    "python_review"
+  ],
+  "tags": [],
+  "case": null,
+  "status": "failed",
+  "started_at": "2026-05-22T15:36:33.483305",
+  "ended_at": "2026-05-22T15:36:33.554988",
+  "duration_ms": 71,
+  "total_cases": 1,
+  "passed_cases": 0,
+  "failed_cases": 1,
+  "cases": [
+    {
+      "case_id": "case_004_python_review",
+      "case_name": "Python侧阅卷笔录异步接口测试",
+      "data_type": "mock",
+      "priority": "P1",
+      "tags": [
+        "smoke",
+        "python_review"
+      ],
+      "targets": [
+        "python_review"
+      ],
+      "status": "failed",
+      "total_steps": 5,
+      "passed_steps": 0,
+      "failed_steps": 5,
+      "steps": [
+        {
+          "run_id": "run_20260522_153633",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第一部分基本情况",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_people_result",
+          "async_task": true,
+          "status": "failed",
+          "http_status": 200,
+          "duration_ms": 39,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:36:33.483305",
+          "ended_at": "2026-05-22T15:36:33.522785",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "3b015bcb-c066-4268-b2df-72975dc105a2",
+              "case_id": "1001",
+              "part": "IDENTITY",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [
+            "HTTP状态码不一致，期望=202，实际=200"
+          ],
+          "error_message": "HTTP状态码不一致，期望=202，实际=200",
+          "task_id": null,
+          "final_task_status": null,
+          "task_status_history": [],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_153633",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第二部分问题线索和案件来源",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_case_result",
+          "async_task": true,
+          "status": "failed",
+          "http_status": 200,
+          "duration_ms": 3,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:36:33.523315",
+          "ended_at": "2026-05-22T15:36:33.527250",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "33786fe5-6c87-4c71-b649-d0f37d3ee101",
+              "case_id": "1001",
+              "part": "CASE",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [
+            "HTTP状态码不一致，期望=202，实际=200"
+          ],
+          "error_message": "HTTP状态码不一致，期望=202，实际=200",
+          "task_id": null,
+          "final_task_status": null,
+          "task_status_history": [],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_153633",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第三部分事实与证据审查",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_fact_result",
+          "async_task": true,
+          "status": "failed",
+          "http_status": 200,
+          "duration_ms": 17,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:36:33.527250",
+          "ended_at": "2026-05-22T15:36:33.545596",
+          "request_summary": {
+            "case_id": "1001",
+            "case_type": "违纪违法案件",
+            "disable_transcript_llm": false,
+            "case_description": ""
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "0dda32c2-f7e9-47c2-a277-8d833a5ed6ac",
+              "case_id": "1001",
+              "part": "FACT",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [
+            "HTTP状态码不一致，期望=202，实际=200"
+          ],
+          "error_message": "HTTP状态码不一致，期望=202，实际=200",
+          "task_id": null,
+          "final_task_status": null,
+          "task_status_history": [],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_153633",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第四部分涉案财物",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/review_belongings",
+          "async_task": true,
+          "status": "failed",
+          "http_status": 200,
+          "duration_ms": 4,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:36:33.546095",
+          "ended_at": "2026-05-22T15:36:33.551020",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "e6590ea4-e8b5-449d-af01-9b7aa4acbbc5",
+              "case_id": "1001",
+              "part": "BELONGINGS",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [
+            "HTTP状态码不一致，期望=202，实际=200"
+          ],
+          "error_message": "HTTP状态码不一致，期望=202，实际=200",
+          "task_id": null,
+          "final_task_status": null,
+          "task_status_history": [],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_153633",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第五部分综合意见",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/summary_pipeline",
+          "async_task": true,
+          "status": "failed",
+          "http_status": 200,
+          "duration_ms": 3,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:36:33.551020",
+          "ended_at": "2026-05-22T15:36:33.554988",
+          "request_summary": {
+            "case_id": "1001",
+            "case_info": {
+              "name": "张三",
+              "position": "某局副局长",
+              "is_party_member": true,
+              "is_public_officer": true,
+              "should_transfer_to_judicial": false,
+              "behaviors": [],
+              "merged_party_penalty": {
+                "name": "党内严重警告"
+              },
+              "merged_gov_penalty": {
+                "name": "政务记大过"
+              }
+            }
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "47237a1e-209d-4524-a5dd-b1e8cefcd4aa",
+              "case_id": "1001",
+              "part": "SUMMARY",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [
+            "HTTP状态码不一致，期望=202，实际=200"
+          ],
+          "error_message": "HTTP状态码不一致，期望=202，实际=200",
+          "task_id": null,
+          "final_task_status": null,
+          "task_status_history": [],
+          "trace_id": null
+        }
+      ]
+    }
+  ]
+}

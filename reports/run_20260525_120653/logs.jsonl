@@ -1,0 +1,4 @@
+{"time": "2026-05-25T12:06:53.034024", "run_id": "run_20260525_120653", "level": "INFO", "message": "测试批次开始执行", "extra": {"mode": "mock", "targets": ["python_eval"], "tags": ["smoke"], "case_id": "case_001", "env": "test"}}
+{"time": "2026-05-25T12:06:53.118857", "run_id": "run_20260525_120653", "level": "INFO", "message": "开始执行案卷", "extra": {"case_id": "case_001", "case_name": "Python侧质量评查接口冒烟测试"}}
+{"time": "2026-05-25T12:06:53.541692", "run_id": "run_20260525_120653", "level": "INFO", "message": "案卷执行完成", "extra": {"case_id": "case_001", "status": "success", "passed_steps": 5, "failed_steps": 0}}
+{"time": "2026-05-25T12:06:53.676155", "run_id": "run_20260525_120653", "level": "INFO", "message": "测试批次执行结束", "extra": {"status": "success", "report_path": "reports\\run_20260525_120653\\report.json"}}

@@ -1,0 +1,2 @@
+{"time": "2026-05-25T12:06:01.841674", "run_id": "run_20260525_120601", "level": "INFO", "message": "测试批次开始执行", "extra": {"mode": "mock", "targets": ["python_eval"], "tags": ["string"], "case_id": "case_001", "env": "test"}}
+{"time": "2026-05-25T12:06:01.926936", "run_id": "run_20260525_120601", "level": "ERROR", "message": "测试批次执行异常", "extra": {"error": "没有加载到任何测试案卷，请检查 mode=mock, targets=['python_eval'], tags=['string'], case_id=case_001"}}

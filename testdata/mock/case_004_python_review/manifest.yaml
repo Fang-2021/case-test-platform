@@ -1,0 +1,137 @@
+case_id: case_004_python_review
+name: Python侧阅卷笔录异步接口测试
+data_type: mock
+enabled: true
+priority: P1
+
+tags:
+  - smoke
+  - python_review
+
+targets:
+  - python_review
+
+steps:
+  - step_name: Review-第一部分基本情况
+    target: python_review
+    module: review
+    service: python
+    method: POST
+    path: /api/review/output_people_result
+    async_task: true
+    status_path: /api/review/task_status
+    request:
+      case_id: "1001"
+    expected:
+      http_status: 202
+      wrapper: python
+      status: success
+      required_fields:
+        - result.task_id
+        - result.case_id
+        - result.part
+        - result.status
+      contains:
+        result.part: "IDENTITY"
+
+  - step_name: Review-第二部分问题线索和案件来源
+    target: python_review
+    module: review
+    service: python
+    method: POST
+    path: /api/review/output_case_result
+    async_task: true
+    status_path: /api/review/task_status
+    request:
+      case_id: "1001"
+    expected:
+      http_status: 202
+      wrapper: python
+      status: success
+      required_fields:
+        - result.task_id
+        - result.case_id
+        - result.part
+        - result.status
+      contains:
+        result.part: "CASE"
+
+  - step_name: Review-第三部分事实与证据审查
+    target: python_review
+    module: review
+    service: python
+    method: POST
+    path: /api/review/output_fact_result
+    async_task: true
+    status_path: /api/review/task_status
+    request:
+      case_id: "1001"
+      case_type: "违纪违法案件"
+      disable_transcript_llm: false
+      case_description: ""
+    expected:
+      http_status: 202
+      wrapper: python
+      status: success
+      required_fields:
+        - result.task_id
+        - result.case_id
+        - result.part
+        - result.status
+      contains:
+        result.part: "FACT"
+
+  - step_name: Review-第四部分涉案财物
+    target: python_review
+    module: review
+    service: python
+    method: POST
+    path: /api/review/review_belongings
+    async_task: true
+    status_path: /api/review/task_status
+    request:
+      case_id: "1001"
+    expected:
+      http_status: 202
+      wrapper: python
+      status: success
+      required_fields:
+        - result.task_id
+        - result.case_id
+        - result.part
+        - result.status
+      contains:
+        result.part: "BELONGINGS"
+
+  - step_name: Review-第五部分综合意见
+    target: python_review
+    module: review
+    service: python
+    method: POST
+    path: /api/review/summary_pipeline
+    async_task: true
+    status_path: /api/review/task_status
+    request:
+      case_id: "1001"
+      case_info:
+        name: "张三"
+        position: "某局副局长"
+        is_party_member: true
+        is_public_officer: true
+        should_transfer_to_judicial: false
+        behaviors: []
+        merged_party_penalty:
+          name: "党内严重警告"
+        merged_gov_penalty:
+          name: "政务记大过"
+    expected:
+      http_status: 202
+      wrapper: python
+      status: success
+      required_fields:
+        - result.task_id
+        - result.case_id
+        - result.part
+        - result.status
+      contains:
+        result.part: "SUMMARY"

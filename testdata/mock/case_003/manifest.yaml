@@ -1,0 +1,35 @@
+case_id: case_003
+name: Python侧质量评查接口异常参数测试
+data_type: mock
+enabled: true
+priority: P2
+
+tags:
+  - negative
+  - python_eval
+
+targets:
+  - python_eval
+
+steps:
+  - step_name: 人物信息抽取-缺少person_form
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/person_info
+    request:
+      case_id: 1003
+    expected:
+      http_status: 400
+
+  - step_name: 属性抽取-items缺失
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/extract
+    request:
+      person_name: "王五"
+    expected:
+      http_status: 400

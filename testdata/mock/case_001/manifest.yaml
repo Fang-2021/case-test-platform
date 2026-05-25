@@ -1,0 +1,128 @@
+case_id: case_001
+name: Python侧质量评查接口冒烟测试
+data_type: mock
+enabled: true
+priority: P1
+
+tags:
+  - smoke
+  - python_eval
+
+targets:
+  - python_eval
+
+steps:
+  - step_name: 人物信息抽取
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/person_info
+    request:
+      case_id: 1001
+      person_form: "张三，男，1965年出生，曾任某单位主任，现已退休。"
+    expected:
+      http_status: 200
+      wrapper: python
+      status: success
+      required_fields:
+        - result.姓名
+        - result.退休状态
+      field_types:
+        result.姓名: str
+        result.退休状态: str
+      contains:
+        result.退休状态: "退休"
+
+  - step_name: 案件类型判定
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/case_type
+    request:
+      case_id: 1001
+      person_name: "张三"
+      check_report: "审查调查报告全文"
+      review_report: "审理报告全文"
+      criminal_judgement: ""
+      case_report: ""
+    expected:
+      http_status: 200
+      wrapper: python
+      status: success
+      required_fields:
+        - result.case_type
+        - result.reason
+      field_types:
+        result.case_type: str
+        result.reason: str
+
+  - step_name: 属性抽取
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/extract
+    request:
+      person_name: "张三"
+      items:
+        - file_category: "审查调查报告"
+          attributes: "姓名,职务,退休状态"
+          subject_pattern: "基本情况"
+          subjects:
+            - subject: "基本情况"
+              content: "张三，男，曾任某单位主任。|||1|||file-a###2024年退休。|||2|||file-a"
+              note: "抽取人物基础信息"
+    expected:
+      http_status: 200
+      wrapper: python
+      status: success
+      required_fields:
+        - result.file_map
+
+  - step_name: 质量评查
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/quality_check
+    request:
+      case_id: 1001
+      dossier_results:
+        审查调查报告:
+          has_docs: "1"
+          results: []
+      rules:
+        - id: 1
+          type: "docs"
+          rule_text: "应当具备审查调查报告"
+      mappings:
+        - rule_id: 1
+          file_name: "审查调查报告"
+          attributes: "姓名,职务"
+      person_info:
+        姓名: "张三"
+      rule_raw: []
+    expected:
+      http_status: 200
+      wrapper: python
+      status: success
+      required_fields:
+        - result.checks
+        - result.scores
+
+  - step_name: 单条规则测试
+    target: python_eval
+    module: eval
+    service: python
+    method: POST
+    path: /api/eval/special_rule_test
+    request:
+      case_id:
+        - 1001
+      number_all:
+        - "1.1.1"
+    expected:
+      http_status: 200
+      response_type: array

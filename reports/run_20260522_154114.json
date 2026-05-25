@@ -1,0 +1,420 @@
+{
+  "run_id": "run_20260522_154114",
+  "environment": "test",
+  "mode": "mock",
+  "targets": [
+    "python_review"
+  ],
+  "tags": [],
+  "case": null,
+  "status": "success",
+  "started_at": "2026-05-22T15:41:14.983131",
+  "ended_at": "2026-05-22T15:41:25.308273",
+  "duration_ms": 10325,
+  "total_cases": 1,
+  "passed_cases": 1,
+  "failed_cases": 0,
+  "cases": [
+    {
+      "case_id": "case_004_python_review",
+      "case_name": "Python侧阅卷笔录异步接口测试",
+      "data_type": "mock",
+      "priority": "P1",
+      "tags": [
+        "smoke",
+        "python_review"
+      ],
+      "targets": [
+        "python_review"
+      ],
+      "status": "success",
+      "total_steps": 5,
+      "passed_steps": 5,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "run_id": "run_20260522_154114",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第一部分基本情况",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_people_result",
+          "async_task": true,
+          "status": "success",
+          "http_status": 202,
+          "duration_ms": 2118,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:41:14.983131",
+          "ended_at": "2026-05-22T15:41:15.017172",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "b443ce7c-7317-4e5a-be03-6a8337553d1a",
+              "case_id": "1001",
+              "part": "IDENTITY",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": "b443ce7c-7317-4e5a-be03-6a8337553d1a",
+          "final_task_status": "CALLBACK_SUCCESS",
+          "task_status_history": [
+            {
+              "checked_at": "2026-05-22T15:41:15.073494",
+              "http_status": 200,
+              "duration_ms": 56,
+              "task_status": "RUNNING",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "b443ce7c-7317-4e5a-be03-6a8337553d1a",
+                  "case_id": "1001",
+                  "part": "IDENTITY",
+                  "status": "RUNNING",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            },
+            {
+              "checked_at": "2026-05-22T15:41:17.101552",
+              "http_status": 200,
+              "duration_ms": 17,
+              "task_status": "CALLBACK_SUCCESS",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "b443ce7c-7317-4e5a-be03-6a8337553d1a",
+                  "case_id": "1001",
+                  "part": "IDENTITY",
+                  "status": "CALLBACK_SUCCESS",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            }
+          ],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_154114",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第二部分问题线索和案件来源",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_case_result",
+          "async_task": true,
+          "status": "success",
+          "http_status": 202,
+          "duration_ms": 2046,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:41:17.102048",
+          "ended_at": "2026-05-22T15:41:17.117734",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "1074d7bd-8640-4a7a-a098-a67b6d23e168",
+              "case_id": "1001",
+              "part": "CASE",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": "1074d7bd-8640-4a7a-a098-a67b6d23e168",
+          "final_task_status": "CALLBACK_SUCCESS",
+          "task_status_history": [
+            {
+              "checked_at": "2026-05-22T15:41:17.122198",
+              "http_status": 200,
+              "duration_ms": 4,
+              "task_status": "RUNNING",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "1074d7bd-8640-4a7a-a098-a67b6d23e168",
+                  "case_id": "1001",
+                  "part": "CASE",
+                  "status": "RUNNING",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            },
+            {
+              "checked_at": "2026-05-22T15:41:19.148890",
+              "http_status": 200,
+              "duration_ms": 17,
+              "task_status": "CALLBACK_SUCCESS",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "1074d7bd-8640-4a7a-a098-a67b6d23e168",
+                  "case_id": "1001",
+                  "part": "CASE",
+                  "status": "CALLBACK_SUCCESS",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            }
+          ],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_154114",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第三部分事实与证据审查",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/output_fact_result",
+          "async_task": true,
+          "status": "success",
+          "http_status": 202,
+          "duration_ms": 2061,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:41:19.149385",
+          "ended_at": "2026-05-22T15:41:19.164896",
+          "request_summary": {
+            "case_id": "1001",
+            "case_type": "违纪违法案件",
+            "disable_transcript_llm": false,
+            "case_description": ""
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "eadc9c3d-4982-49e3-995d-d6fead006bca",
+              "case_id": "1001",
+              "part": "FACT",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": "eadc9c3d-4982-49e3-995d-d6fead006bca",
+          "final_task_status": "CALLBACK_SUCCESS",
+          "task_status_history": [
+            {
+              "checked_at": "2026-05-22T15:41:19.179159",
+              "http_status": 200,
+              "duration_ms": 14,
+              "task_status": "RUNNING",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "eadc9c3d-4982-49e3-995d-d6fead006bca",
+                  "case_id": "1001",
+                  "part": "FACT",
+                  "status": "RUNNING",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            },
+            {
+              "checked_at": "2026-05-22T15:41:21.211248",
+              "http_status": 200,
+              "duration_ms": 17,
+              "task_status": "CALLBACK_SUCCESS",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "eadc9c3d-4982-49e3-995d-d6fead006bca",
+                  "case_id": "1001",
+                  "part": "FACT",
+                  "status": "CALLBACK_SUCCESS",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            }
+          ],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_154114",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第四部分涉案财物",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/review_belongings",
+          "async_task": true,
+          "status": "success",
+          "http_status": 202,
+          "duration_ms": 2049,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:41:21.211742",
+          "ended_at": "2026-05-22T15:41:21.215712",
+          "request_summary": {
+            "case_id": "1001"
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "4f42510a-fb09-41c3-98e3-0626a949ec07",
+              "case_id": "1001",
+              "part": "BELONGINGS",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": "4f42510a-fb09-41c3-98e3-0626a949ec07",
+          "final_task_status": "CALLBACK_SUCCESS",
+          "task_status_history": [
+            {
+              "checked_at": "2026-05-22T15:41:21.241719",
+              "http_status": 200,
+              "duration_ms": 26,
+              "task_status": "RUNNING",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "4f42510a-fb09-41c3-98e3-0626a949ec07",
+                  "case_id": "1001",
+                  "part": "BELONGINGS",
+                  "status": "RUNNING",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            },
+            {
+              "checked_at": "2026-05-22T15:41:23.262063",
+              "http_status": 200,
+              "duration_ms": 17,
+              "task_status": "CALLBACK_SUCCESS",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "4f42510a-fb09-41c3-98e3-0626a949ec07",
+                  "case_id": "1001",
+                  "part": "BELONGINGS",
+                  "status": "CALLBACK_SUCCESS",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            }
+          ],
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_154114",
+          "case_id": "case_004_python_review",
+          "step_name": "Review-第五部分综合意见",
+          "target": "python_review",
+          "module": "review",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/review/summary_pipeline",
+          "async_task": true,
+          "status": "success",
+          "http_status": 202,
+          "duration_ms": 2045,
+          "performance_warning": false,
+          "threshold_ms": 120000,
+          "started_at": "2026-05-22T15:41:23.262559",
+          "ended_at": "2026-05-22T15:41:23.278608",
+          "request_summary": {
+            "case_id": "1001",
+            "case_info": {
+              "name": "张三",
+              "position": "某局副局长",
+              "is_party_member": true,
+              "is_public_officer": true,
+              "should_transfer_to_judicial": false,
+              "behaviors": [],
+              "merged_party_penalty": {
+                "name": "党内严重警告"
+              },
+              "merged_gov_penalty": {
+                "name": "政务记大过"
+              }
+            }
+          },
+          "response_summary": {
+            "status": "success",
+            "msg": "任务已接收",
+            "result": {
+              "accepted": true,
+              "task_id": "1b8fac88-a600-4d43-ade8-089974b51c12",
+              "case_id": "1001",
+              "part": "SUMMARY",
+              "status": "PENDING"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": "1b8fac88-a600-4d43-ade8-089974b51c12",
+          "final_task_status": "CALLBACK_SUCCESS",
+          "task_status_history": [
+            {
+              "checked_at": "2026-05-22T15:41:23.282576",
+              "http_status": 200,
+              "duration_ms": 3,
+              "task_status": "RUNNING",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "1b8fac88-a600-4d43-ade8-089974b51c12",
+                  "case_id": "1001",
+                  "part": "SUMMARY",
+                  "status": "RUNNING",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            },
+            {
+              "checked_at": "2026-05-22T15:41:25.308272",
+              "http_status": 200,
+              "duration_ms": 17,
+              "task_status": "CALLBACK_SUCCESS",
+              "response": {
+                "status": "success",
+                "msg": "响应完成",
+                "result": {
+                  "task_id": "1b8fac88-a600-4d43-ade8-089974b51c12",
+                  "case_id": "1001",
+                  "part": "SUMMARY",
+                  "status": "CALLBACK_SUCCESS",
+                  "callback_job_id": "mock-callback-job"
+                }
+              }
+            }
+          ],
+          "trace_id": null
+        }
+      ]
+    }
+  ]
+}

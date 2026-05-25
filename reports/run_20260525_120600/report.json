@@ -1,0 +1,21 @@
+{
+  "run_id": "run_20260525_120600",
+  "environment": "test",
+  "mode": "mock",
+  "targets": [
+    "python_eval"
+  ],
+  "tags": [
+    "string"
+  ],
+  "case": "case_001",
+  "status": "failed",
+  "started_at": "2026-05-25T12:06:00.097455",
+  "ended_at": "2026-05-25T12:06:00.181356",
+  "duration_ms": 83,
+  "total_cases": 0,
+  "passed_cases": 0,
+  "failed_cases": 0,
+  "cases": [],
+  "error_message": "没有加载到任何测试案卷，请检查 mode=mock, targets=['python_eval'], tags=['string'], case_id=case_001"
+}

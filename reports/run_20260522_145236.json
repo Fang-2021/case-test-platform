@@ -1,0 +1,451 @@
+{
+  "run_id": "run_20260522_145236",
+  "environment": "test",
+  "mode": "mock",
+  "targets": [
+    "python_eval"
+  ],
+  "tags": [],
+  "case": null,
+  "status": "success",
+  "started_at": "2026-05-22T14:52:36.701808",
+  "ended_at": "2026-05-22T14:52:36.913583",
+  "duration_ms": 211,
+  "total_cases": 3,
+  "passed_cases": 3,
+  "failed_cases": 0,
+  "cases": [
+    {
+      "case_id": "case_001",
+      "case_name": "Python侧质量评查接口冒烟测试",
+      "data_type": "mock",
+      "priority": "P1",
+      "tags": [
+        "smoke",
+        "python_eval"
+      ],
+      "targets": [
+        "python_eval"
+      ],
+      "status": "success",
+      "total_steps": 5,
+      "passed_steps": 5,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_001",
+          "step_name": "人物信息抽取",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/person_info",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 62,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.701808",
+          "ended_at": "2026-05-22T14:52:36.764782",
+          "request_summary": {
+            "case_id": 1001,
+            "person_form": "张三，男，1965年出生，曾任某单位主任，现已退休。"
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "姓名": "张三",
+              "退休状态": "已退休"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_001",
+          "step_name": "案件类型判定",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/case_type",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 26,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.765311",
+          "ended_at": "2026-05-22T14:52:36.791567",
+          "request_summary": {
+            "case_id": 1001,
+            "person_name": "张三",
+            "check_report": "审查调查报告全文",
+            "review_report": "审理报告全文",
+            "criminal_judgement": "",
+            "case_report": ""
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "case_id": 1001,
+              "case_type": "违纪违法案件",
+              "reason": "根据审查调查报告和审理报告判定为违纪违法案件"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_001",
+          "step_name": "属性抽取",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/extract",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 15,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.792063",
+          "ended_at": "2026-05-22T14:52:36.807439",
+          "request_summary": {
+            "person_name": "张三",
+            "items": [
+              {
+                "file_category": "审查调查报告",
+                "attributes": "姓名,职务,退休状态",
+                "subject_pattern": "基本情况",
+                "subjects": [
+                  {
+                    "subject": "基本情况",
+                    "content": "张三，男，曾任某单位主任。|||1|||file-a###2024年退休。|||2|||file-a",
+                    "note": "抽取人物基础信息"
+                  }
+                ]
+              }
+            ]
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "file_map": {
+                "审查调查报告": {
+                  "has_docs": "1",
+                  "results": [
+                    {
+                      "title": "基本情况",
+                      "file_id": "file-a",
+                      "page": [
+                        1,
+                        2
+                      ],
+                      "original_content": "张三，男，曾任某单位主任。\n2024年退休。",
+                      "attributes_map": {
+                        "姓名": "张三",
+                        "职务": "某单位主任",
+                        "退休状态": "已退休"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_001",
+          "step_name": "质量评查",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/quality_check",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 14,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.807439",
+          "ended_at": "2026-05-22T14:52:36.822321",
+          "request_summary": {
+            "case_id": 1001,
+            "dossier_results": {
+              "审查调查报告": {
+                "has_docs": "1",
+                "results": []
+              }
+            },
+            "rules": [
+              {
+                "id": 1,
+                "type": "docs",
+                "rule_text": "应当具备审查调查报告"
+              }
+            ],
+            "mappings": [
+              {
+                "rule_id": 1,
+                "file_name": "审查调查报告",
+                "attributes": "姓名,职务"
+              }
+            ],
+            "person_info": {
+              "姓名": "张三"
+            },
+            "rule_raw": []
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "checks": [
+                {
+                  "rule_id": 1,
+                  "passed": true,
+                  "message": "检查结果正常"
+                }
+              ],
+              "scores": []
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_001",
+          "step_name": "单条规则测试",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/special_rule_test",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 4,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.822816",
+          "ended_at": "2026-05-22T14:52:36.827279",
+          "request_summary": {
+            "case_id": [
+              1001
+            ],
+            "number_all": [
+              "1.1.1"
+            ]
+          },
+          "response_summary": [
+            {
+              "number_all": "1.1.1",
+              "results": [
+                {
+                  "case_id": 1001,
+                  "output2": {
+                    "审查调查报告": {
+                      "has_docs": "1",
+                      "results": []
+                    }
+                  },
+                  "checks": [
+                    {
+                      "rule_id": 1,
+                      "passed": true,
+                      "message": "检查结果正常"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "case_002",
+      "case_name": "Python侧质量评查接口回归测试",
+      "data_type": "mock",
+      "priority": "P1",
+      "tags": [
+        "regression",
+        "python_eval"
+      ],
+      "targets": [
+        "python_eval"
+      ],
+      "status": "success",
+      "total_steps": 2,
+      "passed_steps": 2,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_002",
+          "step_name": "人物信息抽取-李四",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/person_info",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 27,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.827775",
+          "ended_at": "2026-05-22T14:52:36.855056",
+          "request_summary": {
+            "case_id": 1002,
+            "person_form": "李四，男，1970年出生，现任某单位副主任。"
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "姓名": "李四",
+              "退休状态": "未退休"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_002",
+          "step_name": "案件类型判定-李四",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/case_type",
+          "status": "success",
+          "http_status": 200,
+          "duration_ms": 27,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.855056",
+          "ended_at": "2026-05-22T14:52:36.882831",
+          "request_summary": {
+            "case_id": 1002,
+            "person_name": "李四",
+            "check_report": "李四相关审查调查报告",
+            "review_report": "李四相关审理报告",
+            "criminal_judgement": "",
+            "case_report": ""
+          },
+          "response_summary": {
+            "msg": "响应完成",
+            "status": "success",
+            "result": {
+              "case_id": 1002,
+              "case_type": "违纪违法案件",
+              "reason": "根据审查调查报告和审理报告判定为违纪违法案件"
+            }
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "case_003",
+      "case_name": "Python侧质量评查接口异常参数测试",
+      "data_type": "mock",
+      "priority": "P2",
+      "tags": [
+        "negative",
+        "python_eval"
+      ],
+      "targets": [
+        "python_eval"
+      ],
+      "status": "success",
+      "total_steps": 2,
+      "passed_steps": 2,
+      "failed_steps": 0,
+      "steps": [
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_003",
+          "step_name": "人物信息抽取-缺少person_form",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/person_info",
+          "status": "success",
+          "http_status": 400,
+          "duration_ms": 14,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.883327",
+          "ended_at": "2026-05-22T14:52:36.898241",
+          "request_summary": {
+            "case_id": 1003
+          },
+          "response_summary": {
+            "detail": "参数缺失：person_form"
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        },
+        {
+          "run_id": "run_20260522_145236",
+          "case_id": "case_003",
+          "step_name": "属性抽取-items缺失",
+          "target": "python_eval",
+          "module": "eval",
+          "service": "python",
+          "method": "POST",
+          "path": "/api/eval/extract",
+          "status": "success",
+          "http_status": 400,
+          "duration_ms": 15,
+          "performance_warning": false,
+          "threshold_ms": 3000,
+          "started_at": "2026-05-22T14:52:36.898241",
+          "ended_at": "2026-05-22T14:52:36.913583",
+          "request_summary": {
+            "person_name": "王五"
+          },
+          "response_summary": {
+            "detail": "缺少 items 参数或类型不正确"
+          },
+          "assert_errors": [],
+          "error_message": null,
+          "task_id": null,
+          "trace_id": null
+        }
+      ]
+    }
+  ]
+}
